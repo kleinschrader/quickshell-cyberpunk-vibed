@@ -25,6 +25,7 @@ security review of it. If you need a lock screen you can rely on, use hyprlock.
 - **Power menu**: hold to confirm
 - **Lock screen**: every character you type drops a random code in a slot
 - Notifications, and a popup for volume and brightness
+- **Boot screen**: a matching Plymouth theme, including the disk password prompt
 
 | | |
 |---|---|
@@ -72,6 +73,32 @@ Start it on login by running `qs -d` from your Hyprland autostart. Also set
 `misc.allow_session_lock_restore = true`, so the lock screen can come back if it
 crashes. To lock from hypridle, use `lock_cmd = ~/.config/quickshell/lock.sh`.
 
+## Boot screen
+
+![Disk password and reboot screens](screenshots/boot.jpg)
+
+Optional, and the one part that touches your system. Look at it first, no root
+or reboot needed (it opens in a window and closes by itself):
+
+```sh
+plymouth/preview.sh password   # or boot, shutdown, reboot
+sudo plymouth/install.sh
+```
+
+> [!WARNING]
+> `plymouth/install.sh` only works on **Arch Linux with mkinitcpio**. Don't run it on
+> other distros, or if you use dracut or booster. There you'd have to copy
+> `plymouth/netrunner` to your Plymouth themes and rebuild the boot image yourself.
+>
+> It replaces your boot image, so keep a live USB around in case something goes wrong.
+
+Plymouth has to be set up already: the `plymouth` hook in `/etc/mkinitcpio.conf`, and
+`splash` on the kernel command line. If the build fails, the installer puts the old
+boot image back. If the boot screen ever gets in your way, press Esc to see the plain
+text version.
+
+After changing colours, run `qs -p plymouth.qml` to redraw its images.
+
 ## Make it yours
 
 Colours, sizes, animation speed and the lock wallpaper are all in
@@ -85,6 +112,7 @@ Colours, sizes, animation speed and the lock wallpaper are all in
 | `flavor/` | barcodes, hazard stripes, small print |
 | `services/` | system stats, audio, network, notifications |
 | `lock/` | the lock screen, which runs as its own process |
+| `plymouth/` | the boot screen, its preview and its installer |
 
 ## Credits
 

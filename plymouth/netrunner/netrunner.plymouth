@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=Netrunner
+Description=Boot screen that matches the shell
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/netrunner
+ScriptFile=/usr/share/plymouth/themes/netrunner/netrunner.script
+ConsoleLogBackgroundColor=0x0d0709
