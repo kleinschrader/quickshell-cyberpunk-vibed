@@ -64,14 +64,15 @@ PanelWindow {
         }
     }
 
-    // Vitals: battery as the health bar, memory as cyberdeck RAM
+    // Vitals: battery as the health bar, memory as cyberdeck RAM. Without a
+    // battery the bar shows the GPU, since the CPU already has the big number
     Item {
         id: vitals
         width: 268
         height: root.full
 
         readonly property bool low: Sys.hasBattery && !Sys.charging && Sys.charge <= 0.2
-        readonly property real main: Sys.hasBattery ? Sys.charge : Sys.cpu
+        readonly property real main: Sys.hasBattery ? Sys.charge : Sys.hasGpu ? Sys.gpu : Sys.cpu
 
         // Total CPU load, 00.0 to 99.9: two big digits, then the decimal
         // stacked on a percent sign
@@ -142,11 +143,11 @@ PanelWindow {
                     cells: 22
                     gap: 1
                     value: vitals.main
-                    on: vitals.low ? Theme.yellow : Theme.red
+                    on: vitals.low || (!Sys.hasBattery && vitals.main >= 0.9) ? Theme.yellow : Theme.red
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 Label {
-                    text: !Sys.hasBattery ? "CPU" : Sys.charging ? "CHG" : "BAT"
+                    text: Sys.hasBattery ? (Sys.charging ? "CHG" : "BAT") : Sys.hasGpu ? "GPU" : "CPU"
                     height: 14
                     font.pixelSize: 14
                     font.weight: Font.DemiBold
