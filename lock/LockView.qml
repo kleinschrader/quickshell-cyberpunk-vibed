@@ -8,10 +8,15 @@ import qs.services
 
 // What the lock screen looks like. The password is a Breach Protocol buffer:
 // every character typed drops a random code into the next slot.
+// The greeter reuses it with its own context and title.
 Item {
     id: root
 
-    required property LockContext context
+    // A LockContext, or anything with the same members (see greet/GreetContext.qml)
+    required property var context
+    property string title: "LOCKED"
+    property string subtitle: ""
+    readonly property alias panel: panel
 
     readonly property int slots: 16
     readonly property var codes: ["1C", "55", "7A", "BD", "E9", "FF"]
@@ -102,7 +107,15 @@ Item {
         GlitchLabel {
             id: title
             anchors { left: parent.left; leftMargin: 32; top: parent.top; topMargin: 22 }
-            text: "LOCKED"
+            text: root.title
+        }
+        Label {
+            anchors { left: title.right; leftMargin: 14; baseline: title.baseline }
+            visible: text !== ""
+            text: root.subtitle
+            font.pixelSize: 22
+            font.weight: Font.DemiBold
+            color: Theme.redMid
         }
 
         HudButton {

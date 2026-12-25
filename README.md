@@ -12,8 +12,9 @@ All of it. The code, the README and the screenshots were made by an AI
 result and asked for changes, but didn't write the code.
 
 It works on the laptop it was made on. Read it before you trust it, **especially
-the lock screen and the admin window**: they handle your password, and nobody has done
-a security review of them. If you need a lock screen you can rely on, use hyprlock.
+the lock screen, the login screen and the admin window**: they handle your password, and
+nobody has done a security review of them. If you need a lock screen you can rely on,
+use hyprlock.
 
 ## What's in it
 
@@ -27,6 +28,7 @@ a security review of them. If you need a lock screen you can rely on, use hyprlo
 - **Power menu**: hold to confirm
 - **Admin window**: asks for your password when an app or `run0` wants root
 - **Lock screen**: every character you type drops a random code in a slot
+- **Login screen**: the lock screen as a greetd greeter, with a session picker
 - Notifications, and a popup for volume and brightness
 - **Boot screen**: a matching Plymouth theme, including the disk password prompt
 
@@ -89,6 +91,37 @@ your environment variables don't carry over either; `^sudo` is still the real on
 By default, Arch locks your account for 10 minutes after three failed logins, and
 pressing Deny counts as one. To allow more, set `deny` in `/etc/security/faillock.conf`.
 
+## Login screen
+
+The lock screen also works as a login screen for [greetd](https://sr.ht/~kennylevinsen/greetd/),
+running inside its own Hyprland, like ReGreet usually does. It lists the sessions in
+`/usr/share/wayland-sessions` (Hyprland is picked first), and the people on the machine
+if there's more than one. Reboot and Power off are in the top right.
+
+Look at it first; outside greetd it opens as a window and every password fails:
+
+```sh
+qs -p greet.qml
+```
+
+The greeter runs as its own user, which can't read your home folder, so it gets a copy:
+
+```sh
+sudo greet/install.sh
+```
+
+Then start it from the Hyprland config that greetd runs (the `command` in
+`/etc/greetd/config.toml`), in place of `regreet`:
+
+```lua
+hl.on("hyprland.start", function()
+    hl.exec_cmd('XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache" qs -n -p /etc/greetd/netrunner/greet.qml || regreet; hyprctl dispatch "hl.dsp.exit()"')
+end)
+```
+
+If it doesn't start, ReGreet takes over, so keep that installed. Run the installer again
+after changing colours or pulling updates, since the copy doesn't follow along.
+
 ## Boot screen
 
 ![Disk password and reboot screens](screenshots/boot.jpg)
@@ -145,6 +178,7 @@ Colours, sizes, animation speed and the lock wallpaper are all in
 | `flavor/` | barcodes, hazard stripes, small print |
 | `services/` | system stats, audio, network, Bluetooth, notifications |
 | `lock/` | the lock screen, which runs as its own process |
+| `greet/` | the login screen for greetd, and its installer |
 | `elevate/` | the admin window |
 | `plymouth/` | the boot screen, its preview and its installer |
 | `kitty/` | the terminal theme |
