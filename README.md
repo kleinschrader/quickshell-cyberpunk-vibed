@@ -103,6 +103,23 @@ text version.
 
 After changing colours, run `qs -p plymouth.qml` to redraw its images.
 
+## Terminal
+
+There's a matching kitty theme. Add this line to `~/.config/kitty/kitty.conf`:
+
+```
+include ~/.config/quickshell/kitty/netrunner.conf
+```
+
+It uses the Adwaita Mono font (`adwaita-fonts` on Arch). The faint graphics in the
+corner come from `kitty.qml`; run `qs -p kitty.qml` to redraw them after changing colours.
+
+For Nushell there's a prompt and colours too. Add this to `~/.config/nushell/config.nu`:
+
+```nu
+source ~/.config/quickshell/nushell/netrunner.nu
+```
+
 ## Make it yours
 
 Colours, sizes, animation speed and the lock wallpaper are all in
@@ -117,6 +134,8 @@ Colours, sizes, animation speed and the lock wallpaper are all in
 | `services/` | system stats, audio, network, Bluetooth, notifications |
 | `lock/` | the lock screen, which runs as its own process |
 | `plymouth/` | the boot screen, its preview and its installer |
+| `kitty/` | the terminal theme |
+| `nushell/` | the prompt and colours for Nushell |
 
 ## Credits
 
