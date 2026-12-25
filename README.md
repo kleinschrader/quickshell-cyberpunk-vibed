@@ -12,8 +12,8 @@ All of it. The code, the README and the screenshots were made by an AI
 result and asked for changes, but didn't write the code.
 
 It works on the laptop it was made on. Read it before you trust it, **especially
-the lock screen**: it handles your password (through PAM), and nobody has done a
-security review of it. If you need a lock screen you can rely on, use hyprlock.
+the lock screen and the admin window**: they handle your password, and nobody has done
+a security review of them. If you need a lock screen you can rely on, use hyprlock.
 
 ## What's in it
 
@@ -25,6 +25,7 @@ security review of it. If you need a lock screen you can rely on, use hyprlock.
 - **Bluetooth**: pair, connect and forget devices, with battery levels (left, right
   and case for Fast Pair earbuds)
 - **Power menu**: hold to confirm
+- **Admin window**: asks for your password when an app or `run0` wants root
 - **Lock screen**: every character you type drops a random code in a slot
 - Notifications, and a popup for volume and brightness
 - **Boot screen**: a matching Plymouth theme, including the disk password prompt
@@ -76,6 +77,24 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-; qs ipc 
 Start it on login by running `qs -d` from your Hyprland autostart. Also set
 `misc.allow_session_lock_restore = true`, so the lock screen can come back if it
 crashes. To lock from hypridle, use `lock_cmd = ~/.config/quickshell/lock.sh`.
+
+## Admin window
+
+Apps that need root get the window by themselves, through polkit. Only one program
+can do this at a time, so turn off other polkit agents (such as `hyprpolkitagent`).
+
+In the terminal, `run0` uses it too. It comes with systemd and does much the same as
+`sudo`. To use it out of habit, add this to `~/.config/nushell/config.nu`:
+
+```nu
+alias sudo = ^run0
+```
+
+The window can't show which command `run0` is about to run. Some `sudo` options and
+your environment variables don't carry over either; `^sudo` is still the real one.
+
+By default, Arch locks your account for 10 minutes after three failed logins, and
+pressing Deny counts as one. To allow more, set `deny` in `/etc/security/faillock.conf`.
 
 ## Boot screen
 
@@ -133,6 +152,7 @@ Colours, sizes, animation speed and the lock wallpaper are all in
 | `flavor/` | barcodes, hazard stripes, small print |
 | `services/` | system stats, audio, network, Bluetooth, notifications |
 | `lock/` | the lock screen, which runs as its own process |
+| `elevate/` | the admin window |
 | `plymouth/` | the boot screen, its preview and its installer |
 | `kitty/` | the terminal theme |
 | `nushell/` | the prompt and colours for Nushell |

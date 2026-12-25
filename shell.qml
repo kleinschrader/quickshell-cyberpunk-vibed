@@ -26,6 +26,7 @@ ShellRoot {
 
     Popups {}
     Osd {}
+    Elevate {}
 
     // Panels exist only while open, so they always start fresh
     LazyLoader {
