@@ -21,7 +21,9 @@ security review of it. If you need a lock screen you can rely on, use hyprlock.
 - **Dashboard**: fills the screen on empty workspaces, goes away when you open a window
 - **Launcher**: search and run apps
 - **Mixer**: volume per app, inputs, default devices, card profiles
-- **Side panel**: sliders, system load, Wi-Fi, notifications
+- **Side panel**: sliders, system load, Wi-Fi, Bluetooth, notifications
+- **Bluetooth**: pair, connect and forget devices, with battery levels (left, right
+  and case for Fast Pair earbuds)
 - **Power menu**: hold to confirm
 - **Lock screen**: every character you type drops a random code in a slot
 - Notifications, and a popup for volume and brightness
@@ -41,10 +43,12 @@ The Wi-Fi networks, messages and mixer apps in the screenshots are made up.
 - Hyprland (made with 0.57, Lua config)
 - PipeWire and WirePlumber, for sound and the mixer
 - NetworkManager, for Wi-Fi
+- BlueZ, for Bluetooth
 - UPower, for the battery
 - `brightnessctl`, for screen brightness
 
 Optional: `tuned-ppd` or `power-profiles-daemon` for the profile switch,
+`python-gobject` for left/right battery levels of Fast Pair earbuds,
 `hypridle` to lock when idle, and `kitty` for terminal apps (or change
 `terminal` in `config/Theme.qml`).
 
@@ -110,7 +114,7 @@ Colours, sizes, animation speed and the lock wallpaper are all in
 | `sections/` | blocks shared by the dashboard and side panel |
 | `components/` | buttons, sliders, bars, panels |
 | `flavor/` | barcodes, hazard stripes, small print |
-| `services/` | system stats, audio, network, notifications |
+| `services/` | system stats, audio, network, Bluetooth, notifications |
 | `lock/` | the lock screen, which runs as its own process |
 | `plymouth/` | the boot screen, its preview and its installer |
 

@@ -375,6 +375,12 @@ PanelWindow {
             onClicked: Ui.toggle("deck")
         }
         Stat {
+            visible: Blue.connected.length > 0
+            label: "BT"
+            value: Blue.connected[0]?.name ?? ""
+            onClicked: Ui.toggle("deck")
+        }
+        Stat {
             visible: Audio.ready
             label: "VOL"
             value: Audio.muted ? "Mute" : Math.round(Audio.volume * 100)

@@ -9,7 +9,7 @@ import qs.flavor
 import qs.sections
 import qs.services
 
-// Control panel: sliders, Wi-Fi, system load, media and the notification log.
+// Control panel: sliders, Wi-Fi, Bluetooth, system load, media and the notification log.
 Overlay {
     id: root
     dim: false
@@ -73,6 +73,8 @@ Overlay {
             Rule {}
             Wifi { id: wifi; Layout.fillWidth: true }
             Rule { visible: wifi.visible }
+            Blues { id: blues; Layout.fillWidth: true }
+            Rule { visible: blues.visible }
             Media { id: media; Layout.fillWidth: true }
             Rule { visible: media.visible }
             Messages { Layout.fillWidth: true; Layout.fillHeight: true }

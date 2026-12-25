@@ -18,8 +18,11 @@ PanelWindow {
 
     readonly property int workspace: Hyprland.monitorFor(screen)?.activeWorkspace?.id ?? -1
     readonly property bool empty: workspace !== -1
-        && !Hyprland.toplevels.values.some(t => t.workspace?.id === workspace)
+        && !Hyprland.toplevels.values.some(t => t.workspace?.id === workspace && !isPopup(t))
     readonly property bool shown: started && empty
+
+    // Steam's notifications are real windows, but should not hide the dashboard
+    function isPopup(t: var): bool { return /^notificationtoasts/.test(t.title); }
 
     // The window list arrives just after startup. Wait for it once, so the
     // dashboard does not flash up over a workspace that has windows.
@@ -159,6 +162,16 @@ PanelWindow {
                 Messages { big: true; Layout.fillWidth: true; Layout.fillHeight: true }
             }
             Item { Layout.fillHeight: true }
+            Panel {
+                visible: Blue.available
+                tab: -1
+                rail: true
+                Blues {
+                    Layout.fillWidth: true
+                    big: true
+                    rows: root.height < 1100 ? 2 : 3
+                }
+            }
             Panel {
                 visible: Sys.coreThreads.length > 0
                 tab: -1
