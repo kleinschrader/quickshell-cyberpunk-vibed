@@ -60,23 +60,16 @@ battery, a backlight or hibernation, are meant to stay hidden.
 
 Put this folder at `~/.config/quickshell` and run `qs`.
 
-The shortcuts live in your Hyprland config, not in here. These are the ones I use:
+Cloning this doesn't change Hyprland itself. The borders, shortcuts, autostart,
+wallpaper and idle lock are in [HYPRLAND.md](HYPRLAND.md), ready to paste.
 
-```lua
-hl.bind("SUPER + D",      hl.dsp.exec_cmd("qs ipc call ui toggle launcher"))
-hl.bind("SUPER + A",      hl.dsp.exec_cmd("qs ipc call ui toggle deck"))
-hl.bind("SUPER + X",      hl.dsp.exec_cmd("qs ipc call ui toggle mixer"))
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("qs ipc call ui toggle session"))
-hl.bind("SUPER + L",      hl.dsp.exec_cmd("~/.config/quickshell/lock.sh"))
-
--- shows the brightness popup
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+; qs ipc call osd brightness"))
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-; qs ipc call osd brightness"))
-```
-
-Start it on login by running `qs -d` from your Hyprland autostart. Also set
-`misc.allow_session_lock_restore = true`, so the lock screen can come back if it
-crashes. To lock from hypridle, use `lock_cmd = ~/.config/quickshell/lock.sh`.
+| Shortcut | Opens |
+|---|---|
+| `SUPER + D` | launcher |
+| `SUPER + A` | side panel |
+| `SUPER + X` | mixer |
+| `SUPER + Escape` | power menu |
+| `SUPER + L` | lock screen |
 
 ## Admin window
 
