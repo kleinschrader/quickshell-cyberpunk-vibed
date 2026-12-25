@@ -17,6 +17,7 @@ Overlay {
 
     readonly property var actions: [
         { name: "Lock",      hint: "back in five", time: 400, run: () => Quickshell.execDetached([Quickshell.shellPath("lock.sh")]) },
+        { name: "Log out",   hint: "closes everything", time: 900, run: () => Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exit()"]) },
         { name: "Suspend",   hint: "brb",  time: 400,  run: () => Quickshell.execDetached(["systemctl", "suspend"]) },
         { name: "Hibernate", hint: "see you tomorrow", hidden: !Sys.canHibernate, time: 900, run: () => Quickshell.execDetached(["systemctl", "hibernate"]) },
         { name: "Reboot",    hint: "off and on again",     time: 1200, run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
